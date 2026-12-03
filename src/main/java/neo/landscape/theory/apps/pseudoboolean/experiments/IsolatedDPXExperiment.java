@@ -47,6 +47,7 @@ public class IsolatedDPXExperiment implements Process {
     
     private static final String MAXSAT_PROBLEM = "maxsat";
     private static final String NK_PROBLEM = "nk";
+    private static final String VNK_PROBLEM = "vnk";
     
     private static final String DPX="dpx";
     private static final String APX="apx";
@@ -60,6 +61,7 @@ public class IsolatedDPXExperiment implements Process {
     {
     	configurators.put(MAXSAT_PROBLEM, new MAXSATConfigurator());
     	configurators.put(NK_PROBLEM, new NKLandscapeConfigurator());
+    	configurators.put(VNK_PROBLEM, new VariableNKLandscapeConfigurator());
     }
     
     private final Map<String, CrossoverConfigurator> crossoverConf = new HashMap<>();

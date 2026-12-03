@@ -138,8 +138,8 @@ public abstract class EmbeddedLandscape extends PseudoBooleanFunction {
 				interactions[i][j] = var;
 				j++;
 			}
-			if (interactions.length > maximumDegreeOfVIG) {
-				maximumDegreeOfVIG = interactions.length;
+			if (interactions[i].length > maximumDegreeOfVIG) {
+				maximumDegreeOfVIG = interactions[i].length;
 			}
 		}
 

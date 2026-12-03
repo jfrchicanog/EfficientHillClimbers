@@ -310,8 +310,8 @@ public class MAXSAT extends EmbeddedLandscape implements EmbeddedLandscapeSubfun
 				interactions[i][j] = var;
 				j++;
 			}
-			if (interactions.length > maximumDegreeOfVIG) {
-				maximumDegreeOfVIG = interactions.length;
+			if (interactions[i].length > maximumDegreeOfVIG) {
+				maximumDegreeOfVIG = interactions[i].length;
 			}
 		}
 

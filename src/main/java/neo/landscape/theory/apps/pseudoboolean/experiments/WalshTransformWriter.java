@@ -16,6 +16,7 @@ import java.util.Map;
 public class WalshTransformWriter implements Process {
     private static final String MAXSAT_PROBLEM = "maxsat";
     private static final String NK_PROBLEM = "nk";
+    private static final String VNK_PROBLEM = "vnk";
     private static final String WALSH_PROBLEM = "walsh";
     private static final String PROBLEM_CHAR = "P";
     private static final String PROBLEM="problem";
@@ -25,6 +26,7 @@ public class WalshTransformWriter implements Process {
     {
         configurators.put(MAXSAT_PROBLEM, new MAXSATConfigurator());
         configurators.put(NK_PROBLEM, new NKLandscapeConfigurator());
+        configurators.put(VNK_PROBLEM, new VariableNKLandscapeConfigurator());
         configurators.put(WALSH_PROBLEM, new WalshBasedFunctionConfigurator());
     }
 
