@@ -9,6 +9,8 @@ public class ParetoNonDominatedSet2DEfficient implements Iterable<double []>, IP
 
     private static final int INITIAL_CAPACITY = 16;
 
+    private static double [] ZERO_ARRAY = new double []{0.0, 0.0};
+
     private double [] xs;
     private double [] ys;
     private int size;
@@ -82,6 +84,7 @@ public class ParetoNonDominatedSet2DEfficient implements Iterable<double []>, IP
         return list.stream();
     }
 
+    // FIXME: it allowed me to enter two solutions, on e dominating the second (with the same coordinate). Fix this.
     public boolean add(double x, double y) {
         // --- 1) búsqueda binaria en xs ---
         int pos = Arrays.binarySearch(xs, 0, size, x);
@@ -142,6 +145,10 @@ public class ParetoNonDominatedSet2DEfficient implements Iterable<double []>, IP
                 target.add(newX, newY);
             }
         }
+    }
+
+    public static void combineWithOffsetedVersion(ParetoNonDominatedSet2DEfficient source, double [] offset, ParetoNonDominatedSet2DEfficient target) {
+        combine(source, offset, source, ZERO_ARRAY, target);
     }
 
     public static void combine(ParetoNonDominatedSet2DEfficient source1, double [] offset1, ParetoNonDominatedSet2DEfficient source2, double [] offset2, ParetoNonDominatedSet2DEfficient target) {
@@ -223,6 +230,18 @@ public class ParetoNonDominatedSet2DEfficient implements Iterable<double []>, IP
         target.xs[target.size] = px + offset[0];
         target.ys[target.size] = py + offset[1];
         target.size++;
+    }
+
+    public double hypervolume() {
+        double hv = 0.0;
+        double prevX = 0.0;
+        for (int i = 0; i < size; i++) {
+            double x = xs[i];
+            double y = ys[i];
+            hv += (x - prevX) * y;
+            prevX = x;
+        }
+        return hv;
     }
 
 

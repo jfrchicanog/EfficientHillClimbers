@@ -489,6 +489,7 @@ public class LocalOptimaExperimentAllChildren implements Process {
 		System.out.println("Stored scores:" + goldman.rballfio.getStoredScores());
 		System.out.println("Var appearance (max):" + max_app);
 		System.out.println("Var interaction (max):" + max_interactions);
+		System.out.println("Goldman's algorithm iterations: " + goldman.iterations);
 	}
 
 	private void applyPartitionCrossoverToAllPairsOfLocalOptima() {

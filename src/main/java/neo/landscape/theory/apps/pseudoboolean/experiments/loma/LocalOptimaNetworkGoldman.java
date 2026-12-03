@@ -33,8 +33,10 @@ public class LocalOptimaNetworkGoldman implements Process {
     protected long counterValue;
     protected int [] variableOrder;
     protected int [] variableRank;
+    public long iterations;
     //protected int [] counter;
     public List<PBSolution> localOptima;
+
     
     private String outputFileName;
 
@@ -54,6 +56,7 @@ public class LocalOptimaNetworkGoldman implements Process {
         int index = n-1;
         long solutions=0;
         long nextSolutionsReport = solutions + REPORT_PERIOD;
+        iterations = 0;
         
         initializeVariableArrays();
         initializeMoveBin();
@@ -79,6 +82,7 @@ public class LocalOptimaNetworkGoldman implements Process {
                 index = 0;
             }
             solutions += (1L << index);
+            iterations++;
             if (solutions > nextSolutionsReport) {
                 //System.out.println("Solutions explored: "+(double)solutions);
                 //System.out.println("Local optima: "+localOptima);
